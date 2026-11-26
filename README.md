@@ -2,8 +2,6 @@
 
 A meditative, interactive 2D canvas game showcasing graphics programming, physics simulation, and creative coding in vanilla JavaScript.
 
-**[▶ Play it live](https://deep-ocean-iota.vercel.app/)**
-
 ## What It Is
 
 Guide an Ocellaris clownfish through a sunlit reef. Tap to drop food. Watch it eat, swim with realistic physics, and nestle into its sea anemone home. A complete interactive world rendered entirely from code.
@@ -47,12 +45,16 @@ Guide an Ocellaris clownfish through a sunlit reef. Tap to drop food. Watch it e
 ## Project Layout
 
 ```
-index.html    markup and metadata
-game.js       game engine — rendering, physics, animation
-styles.css    UI and landing-screen styling
-logo.png      clownfish logo (rendered from the game's own draw code)
-favicon.png   tab icon
-preview.png   Open Graph image for link previews
+index.html                    markup and metadata
+game.js                       game engine — rendering, physics, animation
+styles.css                    UI and landing-screen styling
+logo.png                      clownfish logo (rendered from the game's own draw code)
+favicon.png                   tab icon
+preview.png                   Open Graph image for link previews
+.nojekyll                     disables Jekyll processing on GitHub Pages
+.gitignore                    ignores local OS and editor files
+LICENSE                       public domain dedication (The Unlicense)
+.github/workflows/deploy.yml  GitHub Actions workflow for GitHub Pages
 ```
 
 ## Why This Project
@@ -65,17 +67,19 @@ Built as a portfolio demonstration of:
 
 This is not a "game" in the competitive sense — it's an interactive experience that shows technical depth and creative problem-solving.
 
-## Deploy It Yourself
+## Run & Deploy on GitHub
 
-**Vercel** (recommended):
-1. Push to GitHub
-2. Go to vercel.com → New Project → select repo → Deploy
-3. Live in 1 minute
+### Run Locally
+Open `index.html` directly in a browser, or serve the folder with any local static server:
+```bash
+python3 -m http.server 8000
+```
 
-**Anywhere static files work:**
-- GitHub Pages
-- Netlify
-- Cloudflare Pages
+### Deploy with GitHub Pages
+1. Push this repository to GitHub on the `main` branch
+2. In your GitHub repository, open **Settings** → **Pages**
+3. Under **Build and deployment**, set **Source** to **GitHub Actions** (the included `.github/workflows/deploy.yml` workflow publishes automatically on pushes to `main`)
+4. Alternatively, set **Source** to **Deploy from a branch** (`main` / `(root)`) to serve directly without Actions
 
 ## License
 
